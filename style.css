@@ -1,0 +1,645 @@
+/* =========================================
+   ตัวแปรสีตามชุดสีของแบรนด์ PetPal Hub
+   ========================================= */
+:root {
+    --bg-primary: #F4FBFB;       /* ขาวอมฟ้ามิ้นต์อ่อน */
+    --bg-white: #FFFFFF;         /* ขาวสะอาด */
+    --bg-secondary: #D8F1F0;     /* เขียวมิ้นต์พาสเทล (สีเดียวกับพื้นหลังโลโก้) */
+    --brand-teal: #0E9A8A;       /* เขียวอมฟ้า (สีหลักของแบรนด์) */
+    --btn-primary: #106338;      /* เขียวเข้มธรรมชาติ (ปุ่มหลัก) */
+    --btn-primary-hover: #0B4929;
+    --accent-red: #D92B2B;       /* แดงสด (ป้ายโปรโมชั่น/ปุ่มกระตุ้น) */
+    --accent-red-hover: #B52020;
+    --accent-coral: #E86F68;     /* ชมพูอมส้ม (ตกแต่งจุดสนใจ) */
+    --text-primary: #3B3836;     /* เทาเข้มชาร์โคล (ข้อความหลัก) */
+    --text-secondary: #4A6B22;   /* เขียวมะกอกเข้ม (หัวข้อรอง) */
+    --text-muted: #666360;
+    --shadow-sm: 0 4px 12px rgba(14, 154, 138, 0.08);
+    --shadow-md: 0 10px 25px rgba(14, 154, 138, 0.14);
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --transition: all 0.3s ease;
+}
+
+/* รีเซ็ตและตั้งค่าพื้นฐาน */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   ปุ่มกด (Buttons) & ป้ายกำกับ (Badges)
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--btn-primary);
+    color: var(--bg-white);
+    box-shadow: 0 4px 12px rgba(16, 99, 56, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--btn-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 99, 56, 0.35);
+}
+
+.btn-danger {
+    background-color: var(--accent-red);
+    color: var(--bg-white);
+    box-shadow: 0 4px 14px rgba(217, 43, 43, 0.3);
+}
+
+.btn-danger:hover {
+    background-color: var(--accent-red-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(217, 43, 43, 0.4);
+}
+
+.btn-outline-teal {
+    background-color: var(--bg-white);
+    color: var(--brand-teal);
+    border: 2px solid var(--brand-teal);
+}
+
+.btn-outline-teal:hover {
+    background-color: var(--brand-teal);
+    color: var(--bg-white);
+    transform: translateY(-2px);
+}
+
+.btn-lg {
+    padding: 14px 32px;
+    font-size: 1.05rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: rgba(232, 111, 104, 0.15);
+    color: var(--accent-coral);
+    margin-bottom: 10px;
+}
+
+.badge-teal {
+    background-color: rgba(14, 154, 138, 0.12);
+    color: var(--brand-teal);
+}
+
+.badge-danger {
+    background-color: rgba(217, 43, 43, 0.12);
+    color: var(--accent-red);
+}
+
+/* =========================================
+   1. แถบเมนูด้านบน (Sticky Navbar)
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-secondary); /* #D8F1F0 กลมกลืนกับพื้นหลังโลโก้ */
+    box-shadow: 0 2px 10px rgba(59, 56, 54, 0.08);
+    transition: var(--transition);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    height: 68px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.04);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-primary);
+    position: relative;
+    padding: 6px 0;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--brand-teal);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2.5px;
+    background-color: var(--brand-teal);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu-btn span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* =========================================
+   2. ส่วนเปิดหน้าเว็บ (Hero Section)
+   ========================================= */
+.hero-section {
+    width: 100%;
+    background-color: var(--bg-white);
+    overflow: hidden;
+}
+
+.hero-banner-link {
+    display: block;
+    width: 100%;
+}
+
+.hero-banner-img {
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.hero-banner-link:hover .hero-banner-img {
+    transform: scale(1.01);
+}
+
+/* =========================================
+   โครงสร้างหัวข้อ Section
+   ========================================= */
+.section {
+    padding: 75px 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-secondary); /* #4A6B22 เขียวมะกอกเข้ม */
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   3. ส่วนแสดงหมวดหมู่สินค้า (Product Showcase Grid 3 คอลัมน์)
+   ========================================= */
+.products-section {
+    background-color: var(--bg-white);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.product-card {
+    display: block;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid transparent;
+    transition: var(--transition);
+    background-color: var(--bg-primary);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-teal);
+}
+
+.product-img-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+.product-img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.45s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   4. ส่วนจุดเด่นและบริการ (Services & Features 5 ไอคอน)
+   ========================================= */
+.services-section {
+    background-color: var(--bg-primary);
+}
+
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.service-card {
+    flex: 1 1 calc(33.333% - 24px);
+    max-width: 360px;
+    min-width: 260px;
+    background-color: var(--bg-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 4px solid transparent;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-bottom-color: var(--brand-teal);
+}
+
+.service-icon-box {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    background-color: var(--bg-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.service-card:hover .service-icon-box {
+    background-color: var(--brand-teal);
+    transform: scale(1.08);
+}
+
+.service-icon {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    /* ปรับสีไอคอนให้เข้ากับโทนเขียวอมฟ้า #0E9A8A */
+    filter: invert(41%) sepia(83%) saturate(475%) hue-rotate(128deg) brightness(93%) contrast(92%);
+    transition: var(--transition);
+}
+
+.service-card:hover .service-icon {
+    /* เปลี่ยนไอคอนเป็นสีขาวเมื่อ Hover บนพื้นหลัง Teal */
+    filter: brightness(0) invert(1);
+}
+
+.service-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.service-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   5. ส่วนโปรโมชั่นและปิดการขาย (Promotion)
+   ========================================= */
+.promotion-section {
+    background-color: var(--bg-white);
+}
+
+.promo-box {
+    background-color: var(--bg-secondary); /* #D8F1F0 */
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+    border: 2px solid rgba(14, 154, 138, 0.2);
+}
+
+.promo-image-col {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.promo-img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.promo-box:hover .promo-img {
+    transform: scale(1.03);
+}
+
+.promo-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    line-height: 1.3;
+}
+
+.promo-desc {
+    font-size: 1.02rem;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+}
+
+.promo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* =========================================
+   6. ส่วนติดต่อและท้ายเว็บ (Footer)
+   ========================================= */
+.footer {
+    background-color: var(--bg-primary);
+    border-top: 2px solid var(--bg-secondary);
+    padding-top: 64px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 48px;
+}
+
+.footer-logo {
+    width: 130px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.footer-tagline {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.footer h4 {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--brand-teal);
+    padding-left: 5px;
+}
+
+.footer-contact p {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.quick-contact-form {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quick-contact-form input {
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #CBE4E2;
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.quick-contact-form input:focus {
+    border-color: var(--brand-teal);
+}
+
+.form-feedback {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--btn-primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(59, 56, 54, 0.1);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ปุ่มกลับขึ้นด้านบน */
+.back-to-top {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: var(--brand-teal);
+    color: var(--bg-white);
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: var(--btn-primary);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   Responsive (แท็บเล็ตและมือถือ)
+   ========================================= */
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-card {
+        flex: 1 1 calc(50% - 24px);
+    }
+
+    .promo-box {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-secondary);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        display: none;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .service-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .section-title {
+        font-size: 1.65rem;
+    }
+
+    .promo-title {
+        font-size: 1.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

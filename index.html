@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetPal Hub - เพื่อนซี้สี่ขา ดูแลครบวงจรจบที่เดียว</title>
+    <!-- ฟอนต์ Prompt สำหรับภาษาไทยที่อ่านง่ายและทันสมัย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. แถบเมนูด้านบน (Sticky Navbar) -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo-link">
+                <img src="images/logo.png" alt="PetPal Hub Logo" class="nav-logo">
+            </a>
+
+            <!-- ปุ่มเมนูสำหรับมือถือ -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link">หน้าแรก</a>
+                <a href="#products" class="nav-link">สินค้าแนะนำ</a>
+                <a href="#services" class="nav-link">บริการดูแล</a>
+                <a href="#promotion" class="nav-link">โปรโมชั่น</a>
+                <a href="#contact" class="btn btn-primary nav-cta">ติดต่อด่วน</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. ส่วนเปิดหน้าเว็บ (Hero Section) -->
+    <section id="home" class="hero-section">
+        <a href="#products" class="hero-banner-link" title="ดูสินค้าและบริการทั้งหมด">
+            <img src="images/banner.jpg" alt="PetPal Hub เพื่อนซี้สี่ขา ดูแลครบวงจรจบที่เดียว" class="hero-banner-img">
+        </a>
+    </section>
+
+    <!-- 3. ส่วนแสดงหมวดหมู่สินค้า (Product Showcase Grid 3 คอลัมน์) -->
+    <section id="products" class="section products-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">สินค้าคัดสรรเพื่อสุขภาพ</span>
+                <h2 class="section-title">หมวดหมู่สินค้าแนะนำสำหรับเพื่อนซี้</h2>
+                <p class="section-subtitle">ครบครันทั้งอาหารคุณภาพ เบาะนอนนุ่มสบาย และของเล่นเสริมพัฒนาการ คัดสรรเพื่อความสุขและสุขภาพที่ดีที่สุด</p>
+            </div>
+
+            <div class="product-grid">
+                <!-- ภาพสินค้า 1 -->
+                <a href="#contact" class="product-card" data-product="อาหารสัตว์เลี้ยง">
+                    <div class="product-img-wrapper">
+                        <img src="images/product-01.jpg" alt="อาหารสัตว์เลี้ยง PetPal Hub" class="product-img">
+                    </div>
+                </a>
+
+                <!-- ภาพสินค้า 2 -->
+                <a href="#contact" class="product-card" data-product="เบาะนอนสัตว์เลี้ยง">
+                    <div class="product-img-wrapper">
+                        <img src="images/product-02.jpg" alt="เบาะนอนสัตว์เลี้ยง PetPal Hub" class="product-img">
+                    </div>
+                </a>
+
+                <!-- ภาพสินค้า 3 -->
+                <a href="#contact" class="product-card" data-product="ของเล่นสัตว์เลี้ยง">
+                    <div class="product-img-wrapper">
+                        <img src="images/product-03.jpg" alt="ของเล่นสัตว์เลี้ยง PetPal Hub" class="product-img">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ส่วนจุดเด่นและบริการ (Services & Features Section - ใช้ไอคอนทั้ง 5 ตัว) -->
+    <section id="services" class="section services-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-teal">จุดเด่นและบริการครบวงจร</span>
+                <h2 class="section-title">ใส่ใจดูแลเหมือนคนในครอบครัว</h2>
+                <p class="section-subtitle">ตอบโจทย์ทุกความต้องการของคนรักสุนัขและแมว จบครบในเว็บไซต์เดียว</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- จุดเด่น 1: icon-01.png -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/icon-01.png" alt="ระบบนัดหมายบริการ" class="service-icon">
+                    </div>
+                    <h3 class="service-title">นัดหมายบริการดูแล</h3>
+                    <p class="service-desc">ระบบจองคิวอาบน้ำ-ตัดขน และบริการดูแลสุขภาพสัตว์เลี้ยงล่วงหน้า สะดวก รวดเร็ว ไม่ต้องรอนาน</p>
+                </div>
+
+                <!-- จุดเด่น 2: icon-02.png -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/icon-02.png" alt="ปรึกษาและแนะนำสินค้า" class="service-icon">
+                    </div>
+                    <h3 class="service-title">ปรึกษาผู้เชี่ยวชาญ</h3>
+                    <p class="service-desc">บริการให้คำปรึกษาและแนะนำสินค้าที่เหมาะสมกับพฤติกรรมและสุขภาพของสัตว์เลี้ยงแต่ละตัว</p>
+                </div>
+
+                <!-- จุดเด่น 3: icon-03.png -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/icon-03.png" alt="ปรับแต่งแผนโภชนาการ" class="service-icon">
+                    </div>
+                    <h3 class="service-title">จัดเซตตามสายพันธุ์</h3>
+                    <p class="service-desc">บริการปรับแต่งแผนโภชนาการและเลือกขนาดอุปกรณ์ให้เหมาะกับสายพันธุ์และช่วงวัยอย่างลงตัว</p>
+                </div>
+
+                <!-- จุดเด่น 4: icon-04.png -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/icon-04.png" alt="สาระน่ารู้และบันทึกสุขภาพ" class="service-icon">
+                    </div>
+                    <h3 class="service-title">คลังความรู้ & บันทึกสุขภาพ</h3>
+                    <p class="service-desc">รวมบทความสาระน่ารู้ในการดูแลสัตว์เลี้ยง พร้อมระบบช่วยติดตามและบันทึกข้อมูลสุขภาพสำคัญ</p>
+                </div>
+
+                <!-- จุดเด่น 5: icon-05.png -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <img src="images/icon-05.png" alt="บริการฝากเลี้ยงและดูแลถึงบ้าน" class="service-icon">
+                    </div>
+                    <h3 class="service-title">รับฝากเลี้ยง & ดูแลถึงบ้าน</h3>
+                    <p class="service-desc">บริการรับฝากเลี้ยงบรรยากาศอบอุ่นเหมือนอยู่บ้าน พร้อมบริการจัดส่งสินค้าด่วนตรงถึงหน้าบ้านคุณ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ส่วนโปรโมชั่นและปิดการขาย (Promotion & CTA Banner) -->
+    <section id="promotion" class="section promotion-section">
+        <div class="container">
+            <div class="promo-box">
+                <div class="promo-image-col">
+                    <img src="images/promotion.jpg" alt="โปรโมชั่นพิเศษ PetPal Hub" class="promo-img">
+                </div>
+                <div class="promo-content-col">
+                    <span class="badge badge-danger">ดีลพิเศษจำกัดเวลา</span>
+                    <h2 class="promo-title">สิทธิพิเศษสำหรับสมาชิก PetPal Hub</h2>
+                    <p class="promo-desc">ดูแลเพื่อนซี้สี่ขาของคุณให้คุ้มค่ายิ่งกว่าเดิม รับข้อเสนอพิเศษสำหรับชุดอาหาร อุปกรณ์ และแพ็กเกจบริการดูแลครบวงจร สั่งซื้อหรือจองสิทธิ์ได้ทันที</p>
+                    <div class="promo-actions">
+                        <a href="#contact" class="btn btn-danger btn-lg">รับสิทธิ์โปรโมชั่นทันที</a>
+                        <a href="#products" class="btn btn-outline-teal">ดูสินค้าทั้งหมด</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ส่วนติดต่อและท้ายเว็บ (Contact & Footer) -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="images/logo.png" alt="PetPal Hub Logo" class="footer-logo">
+                    <p class="footer-tagline">เพื่อนซี้สี่ขา ดูแลครบวงจรจบที่เดียว<br>แหล่งรวมสินค้าคุณภาพและบริการดูแลสุขภาพสัตว์เลี้ยงที่คุณไว้วางใจ</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>เมนูลัด</h4>
+                    <ul>
+                        <li><a href="#home">หน้าแรก</a></li>
+                        <li><a href="#products">สินค้าแนะนำ</a></li>
+                        <li><a href="#services">บริการดูแล</a></li>
+                        <li><a href="#promotion">โปรโมชั่นพิเศษ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>ติดต่อสอบถาม / นัดหมาย</h4>
+                    <p>เปิดบริการทุกวัน: 09:00 - 20:00 น.</p>
+                    <p>โทร: 02-123-4567 | Line: @PetPalHub</p>
+                    <form class="quick-contact-form" id="contactForm">
+                        <input type="text" id="petOwnerName" placeholder="ชื่อของคุณ / สายพันธุ์สัตว์เลี้ยง" required>
+                        <input type="tel" id="petOwnerPhone" placeholder="เบอร์โทรศัพท์ หรือ Line ID" required>
+                        <button type="submit" class="btn btn-primary btn-block">ส่งข้อมูลให้เจ้าหน้าที่ติดต่อกลับ</button>
+                    </form>
+                    <p id="formMessage" class="form-feedback"></p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 PetPal Hub. สงวนลิขสิทธิ์ทั้งหมด.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ปุ่มเลื่อนกลับด้านบน -->
+    <button id="backToTop" class="back-to-top" title="กลับขึ้นด้านบน">▲</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
